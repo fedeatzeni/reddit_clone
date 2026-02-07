@@ -5,6 +5,7 @@ import { getPosts } from "@/lib/actions";
 type Post = {
   username: string;
   title: string;
+  image_url?: string
 };
 
 export default async function Home() {
