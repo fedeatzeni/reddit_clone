@@ -12,7 +12,7 @@ type Post = {
 export async function getPosts() {
   try {
     const result = await pool.query(
-      "SELECT posts.title, users.username, posts.created_at FROM posts JOIN users ON posts.author_id = users.id;",
+      "SELECT posts.title, posts.image_url, users.username, posts.created_at FROM posts JOIN users ON posts.author_id = users.id;",
     );
     return result.rows; // here is the data
   } catch (error) {
@@ -28,7 +28,7 @@ export async function createUser(username: string) {
       VALUES ($1, $2, $3)
       RETURNING *; 
     `;
-
+    username = username.toLowerCase()
     const values = [username, `${username}@email.com`, username];
 
     const result = await pool.query(query, values);
@@ -64,7 +64,7 @@ export async function createPost(post: Post) {
     const values = [title, "", image_url, userId];
 
     const result = await pool.query(query, values);
-    revalidatePath("/")
+    revalidatePath("/");
     return result.rows[0];
   } catch (error) {
     console.error("Errore creazione post:", error);

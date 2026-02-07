@@ -1,31 +1,36 @@
-import Image from "next/image";
-
 import { getPosts } from "@/lib/actions";
 
 type Post = {
   username: string;
   title: string;
-  image_url?: string
+  image_url?: string;
 };
 
 export default async function Home() {
   const posts = await getPosts();
 
+  // sort da fare
+
   return (
-        <ul>
-          {posts.map((post: Post, index: number) => (
-            <li
-              key={index}
-              className="p-6 rounded-lg shadow-sm border border-gray-100"
-            >
-              <div className="text-xs text-gray-500 mb-2 font-medium">
-                Posted by u/{post.username}
-              </div>
-              <h2 className="text-lg font-semibold text-gray-900">
-                {post.title}
-              </h2>
-            </li>
-          ))}
-        </ul>
+    <ul>
+      {posts.map((post: Post, index: number) => (
+        <li
+          key={index}
+          className="p-6 rounded-lg shadow-sm border border-gray-100"
+        >
+          <div className="text-xs text-gray-500 mb-2 font-medium">
+            Posted by u/{post.username}
+          </div>
+          <h2 className="text-lg font-semibold text-gray-900">{post.title}</h2>
+          {post.image_url && (
+            <img
+              className="max-w-full h-auto rounded-md mt-2"
+              src={post.image_url}
+              alt={post.title}
+            />
+          )}
+        </li>
+      ))}
+    </ul>
   );
 }
