@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Reddit",
-  description: "Reddit",
+  title: "Reddit clone",
+  description: "Reddit clone",
 };
 
 export default function RootLayout({
