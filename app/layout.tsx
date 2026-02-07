@@ -33,7 +33,7 @@ export default function RootLayout({
 
         <div className="flex">
           <Sidebar />
-          <main className="w-3/4 p-2">{children}</main>
+          <main className="w-2/4 p-2">{children}</main>
         </div>
       </body>
     </html>

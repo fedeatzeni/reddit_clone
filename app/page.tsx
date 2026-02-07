@@ -1,5 +1,30 @@
 import Image from "next/image";
 
-export default function Home() {
-  return <div>ciao</div>;
+import { getPosts } from "@/lib/actions";
+
+type Post = {
+  username: string;
+  title: string;
+};
+
+export default async function Home() {
+  const posts = await getPosts();
+
+  return (
+        <ul>
+          {posts.map((post: Post, index: number) => (
+            <li
+              key={index}
+              className="p-6 rounded-lg shadow-sm border border-gray-100"
+            >
+              <div className="text-xs text-gray-500 mb-2 font-medium">
+                Posted by u/{post.username}
+              </div>
+              <h2 className="text-lg font-semibold text-gray-900">
+                {post.title}
+              </h2>
+            </li>
+          ))}
+        </ul>
+  );
 }
