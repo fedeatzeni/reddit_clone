@@ -4,12 +4,17 @@ type Post = {
   username: string;
   title: string;
   image_url?: string;
+  created_at: Date;
 };
 
 export default async function Home() {
-  const posts = await getPosts();
+  const posts: Post[] = await getPosts();
 
-  // sort da fare
+  // date sort
+  // console.log(posts);
+  posts.sort((a, b) => {
+    return new Date(b.created_at).getTime() - new Date(a.created_at).getTime(); // getTime trasform the object in a timestamp string
+  });
 
   return (
     <ul>

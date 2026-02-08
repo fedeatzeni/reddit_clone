@@ -28,7 +28,7 @@ export async function createUser(username: string) {
       VALUES ($1, $2, $3)
       RETURNING *; 
     `;
-    username = username.toLowerCase()
+    // username = username.toLowerCase()
     const values = [username, `${username}@email.com`, username];
 
     const result = await pool.query(query, values);
