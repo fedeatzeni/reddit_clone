@@ -21,6 +21,22 @@ export async function getPosts() {
   }
 }
 
+export async function searchPosts(query: string) {
+  try {
+    const searchTerm = `%${query}%`; // whit % before and after search the query in every position
+
+    const result = await pool.query(
+      "SELECT posts.title, posts.image_url, users.username, posts.created_at FROM posts JOIN users ON posts.author_id = users.id WHERE posts.title ILIKE $1",
+      [searchTerm],
+    );
+
+    return result.rows;
+  } catch (error) {
+    console.error("Errore nella ricerca:", error);
+    throw error;
+  }
+}
+
 export async function createUser(username: string) {
   try {
     const query = `
@@ -40,7 +56,11 @@ export async function createUser(username: string) {
 }
 
 export async function createPost(post: Post) {
-  const { username, title, image_url } = post;
+  let { username, title, image_url } = post;
+
+  username = username.trim();
+  title = title.trim();
+  image_url = image_url?.trim();
 
   let userResult = await pool.query(
     "SELECT id FROM users WHERE username = $1",
